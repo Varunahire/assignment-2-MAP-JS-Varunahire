@@ -1,0 +1,54 @@
+paths:
+  documents_jsonl: "data/documents.jsonl"
+  questions_json: "data/dev.json"
+  test_questions_json: "data/test.json"
+  id_to_embedding_npz: "data/id_to_embedding.npz"   # leave as-is even if you set use_embeddings: false
+  index_dir: "artifacts/whoosh_index"
+  out_dir: "artifacts"
+  submission_dev_csv: "artifacts/submission_dev.csv"
+  submission_test_csv: "artifacts/submission_test.csv"
+  submission_merged_csv: "artifacts/submission_merged.csv"
+
+retrieval:
+  bm25_weight: 0.55
+  use_embeddings: true    
+  embed_weight: 1.0
+  prf_topk: 70
+  prf_terms: 14
+  prf_weight: 0.75
+  top_k_bm25: 900
+  top_k_final: 350
+  synonym_expansion: true
+  syn_max_terms: 14
+  syn_per_token: 2
+  syn_use_wordnet: true
+  normalize_scores: true  
+
+  per_option: true           # NEW: do per-option queries
+  per_option_topn: 70        # docs to keep per option after fusion
+  bm25_topk: 200             # raw bm25 depth before fusion
+  emb_topk: 0              # raw embedding depth before fusion (if you have npz)
+  rrf_k: 60                  # RRF constant
+  mmr_lambda: 0.7            # for building final 100 supports (diversity)
+  supports_k: 100            # must be 100
+
+scoring:
+  topM_docs: 12              # aggregate top M docs per option
+  w_f1: 2.2                  # weights for linear logit
+  w_f2: 1.4
+  w_f3: 1.0
+  enable_prior: true         # small class prior from dev
+  enable_temp: true          # temperature scaling on dev
+  temp_grid: [0.6,0.7,0.8,0.9,1.0,1.1,1.2]
+
+index:
+  tfidf_min_df: 2            # TF-IDF fitting params
+  tfidf_max_df: 0.9
+
+predict:
+  temperature: 0.7
+  random_seed: 13
+
+reproducibility:
+  mini_mode: false
+  mini_questions: 1
